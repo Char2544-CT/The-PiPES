@@ -31,10 +31,10 @@ export default function App() {
     <div className="min-h-screen bg-black text-white">
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-black/95 backdrop-blur-sm border-b border-zinc-800 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 sm:py-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
-              className="text-2xl font-bold text-white"
+              className="text-center text-xl font-bold text-white sm:text-left sm:text-2xl"
               style={{
                 textShadow:
                   "2px 2px 0px #dc2626, 4px 4px 0px #991b1b, 6px 6px 8px rgba(0,0,0,0.8)",
@@ -42,7 +42,7 @@ export default function App() {
             >
               THE PiPES
             </div>
-            <div className="flex gap-8">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm sm:gap-8 sm:text-base">
               <a href="#home" className="hover:text-red-500 transition-colors">
                 Home
               </a>
@@ -66,30 +66,30 @@ export default function App() {
       {/* Hero Section */}
       <section
         id="home"
-        className="flex items-start justify-center px-6 pt-24 pb-12"
+        className="flex items-start justify-center px-4 pt-32 pb-10 sm:px-6 sm:pt-28 sm:pb-12"
       >
         <div className="text-center">
           <img
             src={bandPic}
             alt="PiPES band pic"
-            className="max-w-3xl mx-auto mb-8 rounded-lg shadow-2xl"
+            className="mx-auto mb-6 w-full max-w-3xl rounded-lg shadow-2xl sm:mb-8"
           />
-          <p className="text-xl text-zinc-400 max-w-2xl mx-auto pt-6">
+          <p className="mx-auto max-w-2xl pt-4 text-base text-zinc-400 sm:pt-6 sm:text-xl">
             Original Rock n Roll from the heart. Electric. Raw. Unstoppable.
           </p>
         </div>
       </section>
 
       {/* Meet The Band */}
-      <section id="band" className="py-20 px-6 bg-zinc-950">
+      <section id="band" className="bg-zinc-950 px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-4 text-white">
+          <h2 className="mb-4 text-center text-3xl font-bold text-white sm:text-5xl">
             MEET THE BAND
           </h2>
-          <p className="text-center text-zinc-400 mb-16 text-lg">
+          <p className="mb-10 text-center text-base text-zinc-400 sm:mb-16 sm:text-lg">
             Hover over the cards to learn more about each member
           </p>
-          <div className="flex flex-wrap justify-center gap-8">
+          <div className="flex flex-wrap justify-center gap-6 sm:gap-8">
             {bandMembers.map((member, index) => (
               <BandMemberCard
                 key={index}
@@ -104,12 +104,12 @@ export default function App() {
       </section>
 
       {/* Music Player */}
-      <section id="music" className="py-20 px-6">
+      <section id="music" className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-4 text-white">
+          <h2 className="mb-4 text-center text-3xl font-bold text-white sm:text-5xl">
             LISTEN NOW
           </h2>
-          <p className="text-center text-zinc-400 mb-16 text-lg">
+          <p className="mb-10 text-center text-base text-zinc-400 sm:mb-16 sm:text-lg">
             Sample our latest tracks
           </p>
           <MusicPlayer />
@@ -117,27 +117,31 @@ export default function App() {
       </section>
 
       {/* Promotional Video */}
-      <section id="video" className="py-20 px-6 bg-zinc-950">
+      <section id="video" className="bg-zinc-950 px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-4 text-white">
+          <h2 className="mb-4 text-center text-3xl font-bold text-white sm:text-5xl">
             WATCH US ROCK
           </h2>
-          <p className="text-center text-zinc-400 mb-16 text-lg">
+          <p className="mb-10 text-center text-base text-zinc-400 sm:mb-16 sm:text-lg">
             Promotional video coming soon
           </p>
-          <div className="aspect-video bg-zinc-900 border-2 border-zinc-700 rounded-lg flex items-center justify-center">
+          <div className="aspect-video rounded-lg border-2 border-zinc-700 bg-zinc-900 flex items-center justify-center px-4">
             <div className="text-center">
-              <p className="text-zinc-500 text-xl mb-4">Video Player</p>
-              <p className="text-zinc-600">Attach your .mp4 file here</p>
+              <p className="mb-3 text-lg text-zinc-500 sm:mb-4 sm:text-xl">
+                Video Player
+              </p>
+              <p className="text-sm text-zinc-600 sm:text-base">
+                Attach your .mp4 file here
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Upcoming Shows */}
-      <section id="shows" className="py-20 px-6">
+      <section id="shows" className="px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-5xl font-bold text-center mb-16 text-white">
+          <h2 className="mb-10 text-center text-3xl font-bold text-white sm:mb-16 sm:text-5xl">
             UPCOMING SHOWS
           </h2>
           <div className="space-y-4">
@@ -165,17 +169,19 @@ export default function App() {
             ].map((show, index) => (
               <div
                 key={index}
-                className="bg-zinc-900 border border-zinc-700 rounded-lg p-6 hover:border-red-700 transition-colors"
+                className="rounded-lg border border-zinc-700 bg-zinc-900 p-4 transition-colors hover:border-red-700 sm:p-6"
               >
-                <div className="flex justify-between items-center flex-wrap gap-4">
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-red-500 font-bold text-lg">
+                    <p className="text-lg font-bold text-red-500">
                       {show.date}
                     </p>
-                    <p className="text-white text-xl">{show.venue}</p>
+                    <p className="text-lg text-white sm:text-xl">
+                      {show.venue}
+                    </p>
                     <p className="text-zinc-400">{show.city}</p>
                   </div>
-                  <button className="px-6 py-3 bg-red-600 hover:bg-red-700 rounded-lg font-bold transition-colors">
+                  <button className="w-full rounded-lg bg-red-600 px-6 py-3 font-bold transition-colors hover:bg-red-700 sm:w-auto">
                     GET TICKETS
                   </button>
                 </div>
@@ -186,9 +192,9 @@ export default function App() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-black border-t border-zinc-800 py-8 px-6">
+      <footer className="border-t border-zinc-800 bg-black px-4 py-8 sm:px-6">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-zinc-500">
+          <p className="text-sm text-zinc-500 sm:text-base">
             &copy; {new Date().getFullYear()} THE PiPES. All Rights Reserved.
           </p>
         </div>

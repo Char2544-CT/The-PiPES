@@ -42,44 +42,46 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-zinc-900 border-2 border-zinc-700 rounded-lg p-8 shadow-2xl">
+    <div className="mx-auto w-full max-w-2xl rounded-lg border-2 border-zinc-700 bg-zinc-900 p-4 shadow-2xl sm:p-8">
       <audio ref={audioRef} src={tracks[currentTrack].url} />
 
       <div className="mb-6">
-        <h3 className="text-xl text-white mb-2">Now Playing</h3>
-        <p className="text-3xl font-bold text-red-500">
+        <h3 className="mb-2 text-lg text-white sm:text-xl">Now Playing</h3>
+        <p className="text-2xl font-bold text-red-500 sm:text-3xl">
           {tracks[currentTrack].title}
         </p>
-        <p className="text-zinc-400">{tracks[currentTrack].duration}</p>
+        <p className="text-sm text-zinc-400 sm:text-base">
+          {tracks[currentTrack].duration}
+        </p>
       </div>
 
-      <div className="flex items-center justify-center gap-6 mb-8">
+      <div className="mb-8 flex items-center justify-center gap-3 sm:gap-6">
         <button
           title="Previous"
           onClick={prevTrack}
-          className="p-3 rounded-full bg-zinc-800 hover:bg-zinc-700 transition-colors border border-zinc-600"
+          className="rounded-full border border-zinc-600 bg-zinc-800 p-2.5 transition-colors hover:bg-zinc-700 sm:p-3"
         >
-          <SkipBack className="w-6 h-6 text-white" />
+          <SkipBack className="h-5 w-5 text-white sm:h-6 sm:w-6" />
         </button>
 
         <button
           title={isPlaying ? "Pause" : "Play"}
           onClick={togglePlay}
-          className="p-6 rounded-full bg-red-600 hover:bg-red-700 transition-colors shadow-lg shadow-red-900/50"
+          className="rounded-full bg-red-600 p-4 shadow-lg shadow-red-900/50 transition-colors hover:bg-red-700 sm:p-6"
         >
           {isPlaying ? (
-            <Pause className="w-8 h-8 text-white" />
+            <Pause className="h-6 w-6 text-white sm:h-8 sm:w-8" />
           ) : (
-            <Play className="w-8 h-8 text-white ml-1" />
+            <Play className="ml-0.5 h-6 w-6 text-white sm:ml-1 sm:h-8 sm:w-8" />
           )}
         </button>
 
         <button
           title="Next"
           onClick={nextTrack}
-          className="p-3 rounded-full bg-zinc-800 hover:bg-zinc-700 transition-colors border border-zinc-600"
+          className="rounded-full border border-zinc-600 bg-zinc-800 p-2.5 transition-colors hover:bg-zinc-700 sm:p-3"
         >
-          <SkipForward className="w-6 h-6 text-white" />
+          <SkipForward className="h-5 w-5 text-white sm:h-6 sm:w-6" />
         </button>
       </div>
 
@@ -97,9 +99,13 @@ export function MusicPlayer() {
                 : "bg-zinc-800/50 hover:bg-zinc-800 border border-transparent"
             }`}
           >
-            <div className="flex justify-between items-center">
-              <span className="text-white">{track.title}</span>
-              <span className="text-zinc-400">{track.duration}</span>
+            <div className="flex items-center justify-between gap-4">
+              <span className="min-w-0 truncate text-sm text-white sm:text-base">
+                {track.title}
+              </span>
+              <span className="shrink-0 text-sm text-zinc-400 sm:text-base">
+                {track.duration}
+              </span>
             </div>
           </div>
         ))}

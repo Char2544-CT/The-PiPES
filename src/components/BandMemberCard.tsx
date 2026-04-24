@@ -17,7 +17,7 @@ export function BandMemberCard({
 
   return (
     <div
-      className="relative w-72 h-96 cursor-pointer perspective-1000"
+      className="relative h-[26rem] w-full max-w-72 cursor-pointer perspective-1000 sm:h-96"
       onMouseEnter={() => setIsFlipped(true)}
       onMouseLeave={() => setIsFlipped(false)}
     >
@@ -35,16 +35,18 @@ export function BandMemberCard({
           className="absolute w-full h-full backface-hidden bg-zinc-900 border-2 border-zinc-700 rounded-lg overflow-hidden shadow-2xl"
           style={{ backfaceVisibility: "hidden" }}
         >
-          <div className="w-full h-full flex flex-col items-center justify-center p-6">
-            <div className="w-48 h-48 rounded-full bg-zinc-800 mb-4 overflow-hidden border-4 border-zinc-600">
+          <div className="flex h-full w-full flex-col items-center justify-center p-5 sm:p-6">
+            <div className="mb-4 h-36 w-36 overflow-hidden rounded-full border-4 border-zinc-600 bg-zinc-800 sm:h-48 sm:w-48">
               <img
                 src={image}
                 alt={name}
                 className="w-full h-full object-cover"
               />
             </div>
-            <h3 className="text-2xl font-bold text-white mb-2">{name}</h3>
-            <p className="text-red-500 text-lg uppercase tracking-wider">
+            <h3 className="mb-2 text-xl font-bold text-white sm:text-2xl">
+              {name}
+            </h3>
+            <p className="text-center text-base uppercase tracking-wider text-red-500 sm:text-lg">
               {role}
             </p>
           </div>
@@ -58,9 +60,13 @@ export function BandMemberCard({
             transform: "rotateY(180deg)",
           }}
         >
-          <div className="w-full h-full flex flex-col items-center justify-center p-8">
-            <h3 className="text-2xl font-bold text-white mb-4">{name}</h3>
-            <p className="text-zinc-200 text-center leading-relaxed">{bio}</p>
+          <div className="flex h-full w-full flex-col items-center justify-center p-6 sm:p-8">
+            <h3 className="mb-4 text-xl font-bold text-white sm:text-2xl">
+              {name}
+            </h3>
+            <p className="text-center text-sm leading-relaxed text-zinc-200 sm:text-base">
+              {bio}
+            </p>
           </div>
         </div>
       </div>
