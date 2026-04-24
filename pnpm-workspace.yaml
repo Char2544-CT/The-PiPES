@@ -1,0 +1,4 @@
+packages:
+  - "."
+  - "the-pipes"
+  - "the-pipes-website"
